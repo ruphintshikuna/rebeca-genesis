@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081426">
+<title>REBECA BANKALE — Université & R.B. GENESIS</title>
+<meta name="description" content="REBECA BANKALE : plateforme éducative, modules universitaires et assistant IA R.B. GENESIS.">
+<style>
+:root{
+ --navy:#081426;--navy2:#102542;--panel:#fff;--paper:#f3f6fb;--ink:#17243a;
+ --muted:#66758d;--gold:#d7ad58;--teal:#087f83;--line:#e3e9f1;--blue:#2864c5;
+ --shadow:0 12px 35px rgba(16,37,66,.09);--radius:18px
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+.topbar{height:68px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1180px)/2));gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.04em}
+.brandmark{width:40px;height:40px;border:1px solid #caa85e;border-radius:12px;display:grid;place-items:center;color:#f0cf83;font-family:Georgia,serif;font-size:18px}
+.brand small{display:block;color:#b8c7d9;font-size:10px;letter-spacing:.16em;font-weight:600}
+.top-actions{display:flex;align-items:center;gap:10px}
+.top-actions span{font-size:12px;color:#c3d0df}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer}
+.btn-gold{background:var(--gold);color:#13233b}.btn-outline{background:transparent;color:#fff;border:1px solid #53657c}
+.layout{max-width:1180px;margin:0 auto;padding:26px 20px 60px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:24px}
+.sidebar{align-self:start;position:sticky;top:18px;background:var(--navy2);color:#eaf0f8;border-radius:var(--radius);padding:18px 12px;box-shadow:var(--shadow)}
+.side-title{font-size:10px;color:#9eb1c8;letter-spacing:.15em;font-weight:800;padding:8px 12px}
+.navbtn{width:100%;display:flex;align-items:center;gap:11px;text-align:left;background:transparent;border:0;color:#dce6f1;padding:12px;border-radius:10px;cursor:pointer;margin:2px 0}
+.navbtn.active,.navbtn:hover{background:#203c5e;color:#fff}
+.navbtn .ico{width:22px;text-align:center}
+.sidebar-note{margin:18px 8px 4px;padding:13px;border:1px solid #36516f;border-radius:12px;color:#b8c9dc;font-size:12px}
+main{min-width:0}
+.hero{background:linear-gradient(120deg,#102744,#174b65);color:#fff;border-radius:22px;padding:34px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff22;border-radius:50%;right:-65px;top:-105px;box-shadow:0 0 0 35px #ffffff09,0 0 0 70px #ffffff06}
+.eyebrow{color:#edcf8a;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800}
+.hero h1{font:600 clamp(28px,4vw,43px)/1.12 Georgia,serif;margin:12px 0}
+.hero p{max-width:650px;color:#d3e0ed;margin:0 0 22px}
+.hero .btn{position:relative;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0 25px}
+.stat,.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.stat{padding:16px}.stat strong{display:block;font:700 25px Georgia,serif;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px}
+.section-head h2{font:600 25px Georgia,serif;margin:0;color:var(--navy)}
+.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{padding:19px}
+.module-icon{width:42px;height:42px;border-radius:12px;background:#edf3fb;display:grid;place-items:center;font-size:20px;margin-bottom:13px}
+.card h3{font:600 18px Georgia,serif;margin:0 0 6px;color:var(--navy)}
+.card p{margin:0 0 14px;color:var(--muted);font-size:13px}
+.card .meta{font-size:11px;color:#718097;margin-bottom:13px}
+.small-btn{background:#edf3fb;color:#174b65;border:0;border-radius:9px;padding:9px 12px;font-weight:750;cursor:pointer}
+.small-btn:hover{background:#dce9f8}
+.view{display:none}.view.active{display:block}
+.module-list{display:grid;gap:12px}
+.lesson{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lesson strong{display:block}.lesson small{color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.panel h2{font:600 25px Georgia,serif;color:var(--navy);margin:0 0 8px}
+.panel p{color:var(--muted)}
+.ai-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:15px}
+.chatbox{height:480px;display:flex;flex-direction:column;overflow:hidden}
+.chat-head{padding:15px 18px;background:var(--navy2);color:white;display:flex;align-items:center;justify-content:space-between}
+.chat-head small{display:block;color:#b7c7d8}
+.online{font-size:11px;color:#9de4c3}
+.messages{padding:17px;overflow:auto;flex:1;background:#f8fafd}
+.msg{max-width:88%;padding:11px 14px;border-radius:14px;margin:0 0 11px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.msg.bot{background:#fff;border:1px solid var(--line);border-top-left-radius:4px}
+.msg.user{background:#dceafa;margin-left:auto;border-top-right-radius:4px}
+.composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
+.composer input{min-width:0;flex:1;border:1px solid #dce3ed;border-radius:10px;padding:12px;outline:none}
+.composer input:focus{border-color:var(--blue)}
+.send{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:0 17px;font-weight:800}
+.hintbox{background:#f6f8fc;border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px}
+.hintbox h3{font-size:14px;margin:0 0 7px}.hintbox p{font-size:12px;margin:0 0 10px}
+.prompt{display:block;width:100%;text-align:left;border:1px solid #dce5ef;background:#fff;padding:9px;border-radius:9px;margin-top:7px;font-size:12px;color:#33445b;cursor:pointer}
+.field{width:100%;border:1px solid #dce3ed;border-radius:10px;padding:12px;margin:7px 0 12px}
+.notice{font-size:12px;color:var(--muted);background:#fff8e8;border:1px solid #f0dfb6;border-radius:12px;padding:13px;margin-top:15px}
+.footer{text-align:center;color:#8793a5;font-size:12px;padding:28px 10px}
+.search{width:min(280px,100%);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:5px;padding:9px}.side-title,.sidebar-note{display:none}.navbtn{white-space:nowrap;width:auto;padding:10px 12px}.ai-layout{grid-template-columns:1fr}.chatbox{height:440px}}
+@media(max-width:560px){.topbar{padding:0 14px;height:62px}.top-actions span{display:none}.layout{padding:14px 12px 40px;gap:15px}.hero{padding:25px 20px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.stat span{font-size:10px}.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.search{width:100%}.chatbox{height:65vh;min-height:400px}.msg{max-width:95%}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="#" aria-label="Accueil Rebeca Bankale"><span class="brandmark">RB</span><span>REBECA BANKALE<small>R.B. GENESIS · LEARNING & AI</small></span></a>
+ <div class="top-actions"><span>Plateforme éducative & intelligence artificielle</span><button class="btn btn-gold" onclick="showView('assistant')">Ouvrir GENESIS IA</button></div>
+</header>
+
+<div class="layout">
+ <aside class="sidebar">
+  <div class="side-title">ESPACE ACADÉMIQUE</div>
+  <button class="navbtn active" data-view="home"><span class="ico">⌂</span> Tableau de bord</button>
+  <button class="navbtn" data-view="faculties"><span class="ico">▦</span> Facultés & modules</button>
+  <button class="navbtn" data-view="library"><span class="ico">▤</span> Bibliothèque</button>
+  <button class="navbtn" data-view="assistant"><span class="ico">✦</span> Assistant R.B. GENESIS</button>
+  <button class="navbtn" data-view="about"><span class="ico">◎</span> À propos</button>
+  <div class="sidebar-note">Apprendre, comprendre et construire l'avenir grâce au savoir et à l'intelligence artificielle.</div>
+ </aside>
+
+ <main>
+  <section class="view active" id="home">
+   <div class="hero">
+    <div class="eyebrow">Bienvenue sur votre campus numérique</div>
+    <h1>Le savoir ouvre<br>de nouveaux horizons.</h1>
+    <p>Découvrez des domaines d'étude, explorez des modules pédagogiques et utilisez R.B. GENESIS pour vous aider à comprendre, apprendre et développer vos idées.</p>
+    <button class="btn btn-gold" onclick="showView('faculties')">Explorer les modules&nbsp; →</button>
+   </div>
+   <div class="stats">
+    <div class="stat"><strong>03</strong><span>Parcours de démonstration</span></div>
+    <div class="stat"><strong>09</strong><span>Modules d'apprentissage</span></div>
+    <div class="stat"><strong>24/7</strong><span>Assistant IA selon disponibilité</span></div>
+   </div>
+   <div class="section-head"><div><h2>Domaines d'apprentissage</h2><p>Choisissez un domaine pour découvrir ses modules.</p></div></div>
+   <div class="grid" id="homeCards"></div>
+  </section>
+
+  <section class="view" id="faculties">
+   <div class="section-head"><div><h2>Facultés & modules</h2><p>Parcours éducatifs de démonstration, à enrichir avec vos cours.</p></div><input class="search" id="moduleSearch" placeholder="Rechercher un module…"></div>
+   <div class="grid" id="moduleCards"></div>
+  </section>
+
+  <section class="view" id="library">
+   <div class="section-head"><div><h2>Bibliothèque numérique</h2><p>Repères et méthodes pour organiser vos études.</p></div></div>
+   <div class="grid">
+    <article class="card"><div class="module-icon">📘</div><h3>Fiches de révision</h3><p>Demandez à GENESIS de transformer un cours que vous fournissez en fiche synthétique.</p><button class="small-btn" onclick="askAI('Aide-moi à créer une fiche de révision claire à partir de mon cours.')">Créer une fiche avec l'IA</button></article>
+    <article class="card"><div class="module-icon">🧭</div><h3>Méthode de recherche</h3><p>Apprenez à formuler une problématique, organiser un plan et citer vos sources.</p><button class="small-btn" onclick="askAI('Explique-moi comment préparer un travail de recherche universitaire.')">Étudier la méthode</button></article>
+    <article class="card"><div class="module-icon">📝</div><h3>Préparation aux examens</h3><p>Construisez un programme de révision réaliste et entraînez-vous sur vos cours.</p><button class="small-btn" onclick="askAI('Aide-moi à organiser mes révisions à partir des matières que je dois étudier.')">Préparer mes révisions</button></article>
+    <article class="card"><div class="module-icon">🌐</div><h3>Langues & expression</h3><p>Travaillez la rédaction, la grammaire, le vocabulaire et la communication.</p><button class="small-btn" onclick="askAI('Aide-moi à améliorer mon expression écrite en français.')">Pratiquer avec l'IA</button></article>
+   </div>
+   <div class="notice">Les ressources présentées sont des rubriques de départ. Elles ne constituent pas encore un catalogue officiel d'une université ni des diplômes accrédités.</div>
+  </section>
+
+  <section class="view" id="assistant">
+   <div class="section-head"><div><h2>Assistant R.B. GENESIS</h2><p>Posez une question, demandez une explication ou travaillez sur un sujet.</p></div></div>
+   <div class="ai-layout">
+    <div class="panel chatbox">
+     <div class="chat-head"><div><strong>R.B. GENESIS</strong><small>Assistant éducatif · modèle IA connecté par serveur</small></div><span class="online" id="connectionStatus">● Prêt</span></div>
+     <div class="messages" id="messages"><div class="msg bot">Bonjour ! Je suis R.B. GENESIS, l'assistant de REBECA BANKALE. Je peux t'aider à comprendre un cours, structurer une recherche, expliquer un concept ou travailler une idée. Que souhaites-tu apprendre aujourd'hui ?</div></div>
+     <form class="composer" id="chatForm"><input id="question" autocomplete="off" placeholder="Écris ta question ici…" aria-label="Votre question" required><button class="send" id="sendBtn" type="submit">Envoyer</button></form>
+    </div>
+    <aside>
+     <div class="hintbox"><h3>Choisir un mode</h3><p>Le mode indique au moteur IA le type d'aide attendu.</p>
+      <select class="field" id="mode"><option value="general">GENESIS GENERAL</option><option value="science">GENESIS SCIENCE</option><option value="future">GENESIS FUTURE</option></select>
+     </div>
+     <div class="hintbox"><h3>Suggestions</h3>
+      <button class="prompt" onclick="askAI('Explique-moi ce concept comme à un étudiant débutant, avec des exemples.')">Expliquer un concept</button>
+      <button class="prompt" onclick="askAI('Aide-moi à construire un plan détaillé pour un travail universitaire.')">Construire un plan</button>
+      <button class="prompt" onclick="askAI('Pose-moi cinq questions pour vérifier ma compréhension de mon cours, une à la fois.')">Réviser avec des questions</button>
+      <button class="prompt" onclick="askAI('Aide-moi à comprendre les bases de l’intelligence artificielle.')">Découvrir l'IA</button>
+     </div>
+     <div class="notice">La réponse IA nécessite que le serveur <b>/api/chat</b> soit déployé et que sa clé API soit configurée côté serveur. Ne place jamais une clé secrète dans ce fichier HTML.</div>
+    </aside>
+   </div>
+  </section>
+
+  <section class="view" id="about">
+   <div class="panel">
+    <div class="eyebrow" style="color:#9a762d">Notre vision</div>
+    <h2>REBECA BANKALE</h2>
+    <p>REBECA BANKALE est une plateforme de démonstration consacrée à l'apprentissage, à l'innovation et à l'exploration des connaissances. R.B. GENESIS en est l'assistant conversationnel, lorsqu'un moteur IA est relié au serveur.</p>
+    <h3 style="margin-top:22px">Trois axes</h3>
+    <div class="grid" style="margin-top:12px">
+     <div class="card"><div class="module-icon">🎓</div><h3>Éducation</h3><p>Faciliter l'accès aux connaissances et aux méthodes d'étude.</p></div>
+     <div class="card"><div class="module-icon">🧠</div><h3>Intelligence artificielle</h3><p>Utiliser l'IA comme outil d'explication, de recherche et de création.</p></div>
+     <div class="card"><div class="module-icon">🚀</div><h3>Innovation</h3><p>Encourager la curiosité scientifique et les idées tournées vers l'avenir.</p></div>
+    </div>
+   </div>
+  </section>
+  <footer class="footer">© 2026 REBECA BANKALE · R.B. GENESIS — Plateforme éducative indépendante.</footer>
+ </main>
+</div>
+
+<script>
+const modules = [
+ {faculty:"Sciences & technologies",icon:"🔬",desc:"Comprendre les phénomènes naturels et les outils technologiques.",items:["Mathématiques fondamentales","Physique générale","Informatique & programmation"]},
+ {faculty:"Intelligence artificielle",icon:"🧠",desc:"Découvrir les principes, usages et limites de l'IA.",items:["Introduction à l'IA","Données & algorithmes","Éthique de l'IA"]},
+ {faculty:"Lettres & sciences humaines",icon:"📚",desc:"Développer l'analyse, l'expression et la compréhension des sociétés.",items:["Expression française","Histoire & sociétés","Méthodologie de recherche"]}
+];
+function moduleCard(m){
+ return `<article class="card"><div class="module-icon">${m.icon}</div><h3>${m.faculty}</h3><p>${m.desc}</p><div class="meta">${m.items.length} modules proposés</div>${m.items.map((x,i)=>`<div class="lesson" style="padding:8px 0;border-top:1px solid var(--line)"><span><strong style="font-size:13px">${x}</strong><small>Module ${i+1}</small></span><button class="small-btn" onclick="study('${x.replace(/'/g,"\\'")}')">Étudier</button></div>`).join("")}</article>`;
+}
+document.getElementById("homeCards").innerHTML=modules.map(m=>moduleCard(m)).join("");
+document.getElementById("moduleCards").innerHTML=modules.map(m=>moduleCard(m)).join("");
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function showView(id){
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));
+ document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function study(topic){showView("assistant");askAI("Je veux étudier le module : "+topic+". Fais-moi une introduction pédagogique, les objectifs et les notions essentielles.");}
+function askAI(text){showView("assistant");document.getElementById("question").value=text;document.getElementById("chatForm").requestSubmit();}
+const messagesEl=document.getElementById("messages");
+const history=[];
+function addMessage(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;messagesEl.appendChild(d);messagesEl.scrollTop=messagesEl.scrollHeight;return d;}
+document.getElementById("chatForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const input=document.getElementById("question"),btn=document.getElementById("sendBtn"),status=document.getElementById("connectionStatus");
+ const q=input.value.trim();if(!q)return;
+ addMessage(q,"user");input.value="";btn.disabled=true;btn.textContent="…";status.textContent="● Connexion…";
+ const pending=addMessage("R.B. GENESIS prépare une réponse…","bot");
+ history.push({role:"user",content:q});
+ try{
+  const response=await fetch("/api/chat",{
+   method:"POST",credentials:"same-origin",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({messages:history.slice(-20),mode:document.getElementById("mode").value})
+  });
+  let data={};try{data=await response.json()}catch{}
+  if(!response.ok)throw new Error(data.error||("Erreur serveur HTTP "+response.status));
+  const answer=data.reply||data.output_text||data.response;
+  if(!answer)throw new Error("Le serveur a répondu, mais aucun texte de réponse n'a été reçu.");
+  pending.textContent=answer;history.push({role:"assistant",content:answer});status.textContent="● IA connectée";
+ }catch(err){
+  pending.textContent="Je n'arrive pas à joindre le moteur IA. "+err.message+" Vérifie que le dossier api et le point d'accès /api/chat sont bien déployés sur Vercel, et que la clé API est configurée dans les variables d'environnement.";
+  status.textContent="● Serveur à vérifier";
+ }finally{btn.disabled=false;btn.textContent="Envoyer";input.focus();}
+});
+document.getElementById("moduleSearch").addEventListener("input",e=>{
+ const q=e.target.value.toLowerCase();
+ document.querySelectorAll("#moduleCards .card").forEach(card=>card.style.display=card.textContent.toLowerCase().includes(q)?"":"none");
+});
+</script>
+</body>
+</html>
