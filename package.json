@@ -1,0 +1,11 @@
+{
+  "name": "rebeca-genesis",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "ai": "^7.1.20"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env.development.local dev-server.mjs"
+  }
+}
